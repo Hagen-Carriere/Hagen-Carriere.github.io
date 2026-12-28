@@ -1,450 +1,721 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hagen Carriere — Software Engineer</title>
-    <meta name="description" content="Software engineer building game engines, real-time simulations, and automated test systems in C++, Python, and Lua. University of Michigan CSE 2025.">
-    
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0c0c0e">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hagen Carriere: engine and systems programmer</title>
+<meta name="description" content="I build the systems underneath games  - engines, and the tools that verify them - in C++ and Python. I&#x27;m a former goalkeeper, and I analyze goalkeeping with event data. I&#x27;m looking for my first full-time engineering role.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://hagen-carriere.github.io/">
+<meta property="og:url" content="https://hagen-carriere.github.io/">
+<meta property="og:title" content="Hagen Carriere: engine and systems programmer">
+<meta property="og:description" content="I build the systems underneath games  - engines, and the tools that verify them - in C++ and Python. I&#x27;m a former goalkeeper, and I analyze goalkeeping with event data. I&#x27;m looking for my first full-time engineering role.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("fonts/dmsans.woff") format("woff"); font-weight: 100 1000; font-display: swap; }
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Hagen Carriere — Software Engineer">
-    <meta property="og:description" content="Game engines, real-time simulations, and automated test systems — built in C++, Python, and Lua.">
-    <meta property="og:image" content="https://hagen-carriere.github.io/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://hagen-carriere.github.io">
-    <meta property="og:type" content="website">
-    
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Hagen Carriere — Software Engineer">
-    <meta name="twitter:description" content="Game engines, real-time simulations, and automated test systems — built in C++, Python, and Lua.">
-    <meta name="twitter:image" content="https://hagen-carriere.github.io/og-image.png">
+:root {
+  --paper: #F4F6F8;
+  --ink: #17202E;
+  --muted: #566173;
+  --net: #C9D0DA;
+  --post: #17202E;
+  --save: #2D6CDF;
+  --goal: #D03B3B;
+  --measure: 68ch;
+  color-scheme: light dark;
+}
+/* Dark follows the visitor's system setting. Its own steps, checked against the dark page
+   (save/goal: colour-blind separation and 3:1 contrast), not an automatic inversion. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111821;
+    --ink: #E6EAF0;
+    --muted: #9AA6B6;
+    --net: #2A3442;
+    --post: #E6EAF0;
+    --save: #4A8CF5;
+    --goal: #E25A52;
+  }
+}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0c0c0e;
-            --bg-card: #16161a;
-            --bg-card-hover: #1c1c22;
-            --text: #e8e6e3;
-            --text-muted: #8b8991;
-            --text-dim: #5a585f;
-            --accent: #c9a84c;
-            --accent-dim: rgba(201, 168, 76, 0.12);
-            --border: #2a2a30;
-            --tag-bg: #1e1e24;
-            --tag-text: #9d9ba1;
-            --radius: 10px;
-            --max-w: 720px;
-        }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "DM Sans", system-ui, sans-serif;
+}
+.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-        }
+a { color: var(--save); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--save); outline-offset: 3px; border-radius: 2px; }
 
-        /* ---- NAV ---- */
-        nav {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(12, 12, 14, 0.85);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-        nav .inner {
-            max-width: var(--max-w); margin: 0 auto; padding: 14px 24px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        nav .logo {
-            font-family: 'JetBrains Mono', monospace; font-weight: 500;
-            font-size: 15px; color: var(--accent); letter-spacing: -0.3px;
-        }
-        nav .links { display: flex; gap: 28px; }
-        nav .links a {
-            font-size: 13px; font-weight: 500; color: var(--text-muted);
-            text-decoration: none; letter-spacing: 0.3px;
-            text-transform: uppercase; transition: color 0.2s;
-        }
-        nav .links a:hover { color: var(--text); }
+/* ---------- Hero ---------- */
+header { padding: 4.5rem 0 2rem; }
+h1 {
+  font: 400 clamp(3.4rem, 11vw, 7.5rem)/0.88 "Anton", Impact, sans-serif;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  margin: 0 0 1.5rem;
+}
+.lede { font-size: 1.3rem; line-height: 1.45; max-width: 40ch; margin: 0 0 1.25rem; }
+.contact { margin: 0; color: var(--muted); }
+.contact a { margin-right: 1.25rem; }
 
-        /* ---- HERO ---- */
-        .hero { max-width: var(--max-w); margin: 0 auto; padding: 120px 24px 64px; }
-        .hero h1 {
-            font-size: clamp(32px, 5vw, 44px); font-weight: 600;
-            line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px;
-        }
-        .hero h1 .accent { color: var(--accent); }
-        .hero .subtitle {
-            font-size: 17px; color: var(--text-muted);
-            max-width: 520px; line-height: 1.7; margin-bottom: 32px;
-        }
-        .hero .about-line {
-            font-size: 15px; color: var(--text-muted);
-            max-width: 520px; line-height: 1.7; margin-bottom: 32px;
-        }
-        .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
-        .hero-links a {
-            display: inline-flex; align-items: center; gap: 7px;
-            font-family: 'JetBrains Mono', monospace; font-size: 13px;
-            font-weight: 400; color: var(--text-muted); text-decoration: none;
-            padding: 8px 16px; border: 1px solid var(--border);
-            border-radius: 6px; transition: all 0.2s;
-        }
-        .hero-links a:hover {
-            color: var(--accent); border-color: var(--accent);
-            background: var(--accent-dim);
-        }
-        .hero-links a svg {
-            width: 15px; height: 15px; fill: none; stroke: currentColor;
-            stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-        }
+figure.frame { margin: 3rem 0 0; }
+figure.frame svg { display: block; width: 100%; height: auto; overflow: visible; }
+figure.frame figcaption { color: var(--muted); font-size: 0.95rem; max-width: var(--measure); margin-top: 1rem; }
+.dot { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; vertical-align: 0.02em; margin-right: 0.3em; }
+.dot.save { background: var(--save); }
+.dot.goal { background: var(--goal); }
 
-        /* ---- SECTION ---- */
-        section { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-        .section-label {
-            font-family: 'JetBrains Mono', monospace; font-size: 12px;
-            font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
-            color: var(--accent); margin-bottom: 32px; padding-bottom: 12px;
-            border-bottom: 1px solid var(--border);
-        }
+/* ---------- Work ---------- */
+main { padding-bottom: 5rem; }
+h2 {
+  font: 400 clamp(2rem, 5vw, 2.75rem)/1 "Anton", Impact, sans-serif;
+  text-transform: uppercase;
+  margin: 5rem 0 0.5rem;
+}
+.section-intro { color: var(--muted); max-width: var(--measure); margin: 0 0 1rem; }
 
-        /* ---- SKILLS ---- */
-        .skills-section { margin-bottom: 72px; }
-        .skill-group { margin-bottom: 20px; }
-        .skill-group-label {
-            font-size: 13px; font-weight: 500; color: var(--text-dim);
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
-        }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-        .skill-tag {
-            font-family: 'JetBrains Mono', monospace; font-size: 12px;
-            color: var(--tag-text); background: var(--tag-bg);
-            padding: 5px 12px; border-radius: 5px; border: 1px solid var(--border);
-        }
+.project {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 0 2.5rem;
+  padding: 2.25rem 0;
+  border-top: 2px solid var(--ink);
+}
+.project:last-of-type { border-bottom: 2px solid var(--ink); }
+.project h3 { color: var(--ink); font-size: 1.3rem; line-height: 1.25; margin: 0 0 0.6rem; font-weight: 700; }
+.project .meta { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.project .meta span { display: block; }
+.project .body { max-width: var(--measure); }
+.project .body > p:first-child { margin-top: 0; }
+code { font-size: 0.92em; }
+.project ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
+.project li { margin-bottom: 0.55rem; }
+.project li::marker { color: var(--muted); }
+.links { margin: 1rem 0 0; }
+.links a { margin-right: 1.25rem; font-weight: 500; }
 
-        /* ---- PROJECTS ---- */
-        .projects-section { margin-bottom: 72px; }
-        .project-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 28px; margin-bottom: 16px;
-            transition: all 0.25s ease; text-decoration: none;
-            display: block; color: inherit;
-        }
-        .project-card:hover {
-            background: var(--bg-card-hover); border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-        .project-header {
-            display: flex; justify-content: space-between;
-            align-items: flex-start; margin-bottom: 12px; gap: 12px;
-        }
-        .project-title { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
-        .project-card:hover .project-title { color: var(--accent); }
-        .project-type {
-            font-family: 'JetBrains Mono', monospace; font-size: 11px;
-            color: var(--text-dim); white-space: nowrap; padding: 3px 10px;
-            border: 1px solid var(--border); border-radius: 4px; flex-shrink: 0;
-        }
-        .project-desc {
-            font-size: 14px; color: var(--text-muted);
-            line-height: 1.65; margin-bottom: 12px;
-        }
-        .project-role {
-            font-size: 13px; color: var(--text-dim); line-height: 1.6;
-            margin-bottom: 16px; font-style: italic;
-        }
-        .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .project-tags span {
-            font-family: 'JetBrains Mono', monospace; font-size: 11px;
-            color: var(--tag-text); background: var(--tag-bg);
-            padding: 3px 10px; border-radius: 4px;
-        }
-        .arrow-icon {
-            display: inline-block; width: 16px; height: 16px;
-            margin-left: 4px; vertical-align: middle;
-            opacity: 0; transform: translateX(-4px); transition: all 0.2s;
-        }
-        .project-card:hover .arrow-icon { opacity: 1; transform: translateX(0); }
+.earlier { list-style: none; padding: 0; margin: 1rem 0 0; max-width: var(--measure); }
+.earlier > li { padding: 1rem 0; border-top: 1px solid var(--net); }
+.earlier > li:last-child { border-bottom: 1px solid var(--net); }
+.earlier h3 { display: inline; font-size: 1.05rem; font-weight: 700; margin: 0; }
+.earlier .tech { color: var(--muted); font-size: 0.95rem; }
+.earlier p { margin: 0.3rem 0 0; }
 
-        /* ---- COMPANION CARD ---- */
-        .companion-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-left: 2px solid var(--accent); border-radius: var(--radius);
-            padding: 24px 28px; margin-bottom: 16px; margin-top: -8px;
-            margin-left: 24px; transition: all 0.25s ease;
-            text-decoration: none; display: block; color: inherit;
-        }
-        .companion-card:hover {
-            background: var(--bg-card-hover); border-color: var(--accent);
-            border-left: 2px solid var(--accent); transform: translateY(-2px);
-        }
-        .companion-card:hover .project-title { color: var(--accent); }
-        .companion-card:hover .arrow-icon { opacity: 1; transform: translateX(0); }
-        .companion-card .project-title { font-size: 16px; }
+.notes time, .note-date { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.notes h3 { margin-left: 0.5rem; }
+.notes-for { font-size: 0.95rem; }
+.note-page header { padding: 2.5rem 0 0; }
+.note-page h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 0.5rem; }
+.note-page h1 a { color: inherit; text-decoration: none; }
+.note-page .lede:empty { display: none; }
+.note { max-width: var(--measure); }
+.note h2 { margin-top: 3rem; }
+.note .note-date { margin: 0 0 1.5rem; }
+.note ul { padding-left: 1.1rem; }
 
-        /* ---- EXPERIENCE ---- */
-        .exp-section { margin-bottom: 72px; }
-        .exp-item { padding: 24px 0; border-bottom: 1px solid var(--border); }
-        .exp-item:last-child { border-bottom: none; }
-        .exp-header {
-            display: flex; justify-content: space-between; align-items: baseline;
-            margin-bottom: 6px; gap: 12px; flex-wrap: wrap;
-        }
-        .exp-company { font-size: 16px; font-weight: 600; }
-        .exp-dates {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px; color: var(--text-dim);
-        }
-        .exp-role {
-            font-size: 14px; color: var(--text-muted);
-            font-style: italic; margin-bottom: 10px;
-        }
-        .exp-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+footer { color: var(--muted); font-size: 0.9rem; padding: 2rem 0 3rem; border-top: 1px solid var(--net); }
 
-        /* ---- EDUCATION ---- */
-        .edu-section { margin-bottom: 72px; }
-        .edu-card {
-            background: var(--bg-card); border: 1px solid var(--border);
-            border-radius: var(--radius); padding: 28px;
-        }
-        .edu-header {
-            display: flex; justify-content: space-between; align-items: baseline;
-            margin-bottom: 6px; gap: 12px; flex-wrap: wrap;
-        }
-        .edu-school { font-size: 16px; font-weight: 600; }
-        .edu-dates {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px; color: var(--text-dim);
-        }
-        .edu-degree { font-size: 14px; color: var(--text-muted); margin-bottom: 2px; }
-        .edu-detail {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px; color: var(--text-dim);
-        }
-
-        /* ---- FOOTER ---- */
-        footer {
-            max-width: var(--max-w); margin: 0 auto; padding: 40px 24px 60px;
-            border-top: 1px solid var(--border); display: flex;
-            justify-content: space-between; align-items: center;
-            flex-wrap: wrap; gap: 16px;
-        }
-        footer .copy { font-size: 13px; color: var(--text-dim); }
-        footer .footer-links { display: flex; gap: 20px; }
-        footer .footer-links a {
-            font-size: 13px; color: var(--text-muted);
-            text-decoration: none; transition: color 0.2s;
-        }
-        footer .footer-links a:hover { color: var(--accent); }
-
-        /* ---- ANIMATIONS ---- */
-        .fade-in {
-            opacity: 0; transform: translateY(16px);
-            animation: fadeUp 0.5s ease forwards;
-        }
-        .scroll-reveal {
-            opacity: 0; transform: translateY(16px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
-        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
-        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        .delay-4 { animation-delay: 0.4s; }
-
-        /* ---- RESPONSIVE ---- */
-        @media (max-width: 520px) {
-            .hero { padding: 100px 20px 48px; }
-            section { padding: 0 20px; }
-            .project-header { flex-direction: column; }
-            .exp-header { flex-direction: column; }
-            .edu-header { flex-direction: column; }
-            nav .links { gap: 16px; }
-            nav .links a { font-size: 12px; }
-            .companion-card { margin-left: 12px; }
-        }
-    </style>
+@media (max-width: 760px) {
+  header { padding-top: 3rem; }
+  .project { grid-template-columns: 1fr; }
+  .project .meta { margin-bottom: 1rem; }
+}
+</style>
 </head>
-<body>
+<body class="home">
+<div class="wrap">
 
-<nav>
-    <div class="inner">
-        <div class="logo">hagen.dev</div>
-        <div class="links">
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Experience</a>
-            <a href="https://drive.google.com/file/d/1ui3GOMvWDV04g7Oqa54Twnv9vfB1LyuM/view?usp=sharing" target="_blank">Resume</a>
-        </div>
-    </div>
-</nav>
+<header>
+  <h1>Hagen<br>Carriere</h1>
+  <p class="lede">I build the systems underneath games  - engines, and the tools that verify them - in C++ and Python. I&#x27;m a former goalkeeper, and I analyze goalkeeping with event data. I&#x27;m looking for my first full-time engineering role.</p>
+  <p class="contact"><a href="resume.pdf">Résumé</a><a href="https://github.com/Hagen-Carriere">GitHub</a><a href="https://www.linkedin.com/in/hagen-carriere-74424226a/">LinkedIn</a><a href="mailto:Hagenc@umich.edu">Hagenc@umich.edu</a></p>
+  <figure class="frame"><svg viewBox="-14 -10 268 94" role="img" aria-labelledby="gf-title">
+<title id="gf-title">Goal frame with 524 on-target shots</title>
+<g stroke="var(--net)" stroke-width="0.4" fill="none">
+<line x1="10" y1="0" x2="10" y2="80"/>
+<line x1="20" y1="0" x2="20" y2="80"/>
+<line x1="30" y1="0" x2="30" y2="80"/>
+<line x1="40" y1="0" x2="40" y2="80"/>
+<line x1="50" y1="0" x2="50" y2="80"/>
+<line x1="60" y1="0" x2="60" y2="80"/>
+<line x1="70" y1="0" x2="70" y2="80"/>
+<line x1="80" y1="0" x2="80" y2="80"/>
+<line x1="90" y1="0" x2="90" y2="80"/>
+<line x1="100" y1="0" x2="100" y2="80"/>
+<line x1="110" y1="0" x2="110" y2="80"/>
+<line x1="120" y1="0" x2="120" y2="80"/>
+<line x1="130" y1="0" x2="130" y2="80"/>
+<line x1="140" y1="0" x2="140" y2="80"/>
+<line x1="150" y1="0" x2="150" y2="80"/>
+<line x1="160" y1="0" x2="160" y2="80"/>
+<line x1="170" y1="0" x2="170" y2="80"/>
+<line x1="180" y1="0" x2="180" y2="80"/>
+<line x1="190" y1="0" x2="190" y2="80"/>
+<line x1="200" y1="0" x2="200" y2="80"/>
+<line x1="210" y1="0" x2="210" y2="80"/>
+<line x1="220" y1="0" x2="220" y2="80"/>
+<line x1="230" y1="0" x2="230" y2="80"/>
+<line x1="0" y1="10" x2="240" y2="10"/>
+<line x1="0" y1="20" x2="240" y2="20"/>
+<line x1="0" y1="30" x2="240" y2="30"/>
+<line x1="0" y1="40" x2="240" y2="40"/>
+<line x1="0" y1="50" x2="240" y2="50"/>
+<line x1="0" y1="60" x2="240" y2="60"/>
+<line x1="0" y1="70" x2="240" y2="70"/>
+</g>
+<g fill="var(--save)" fill-opacity="0.92" stroke="var(--paper)" stroke-width="0.5">
+<circle cx="165.0" cy="74.0" r="1.7"/>
+<circle cx="36.0" cy="65.0" r="1.7"/>
+<circle cx="87.0" cy="74.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="204.0" cy="74.0" r="1.7"/>
+<circle cx="12.0" cy="74.0" r="1.7"/>
+<circle cx="75.0" cy="23.0" r="1.7"/>
+<circle cx="234.0" cy="62.0" r="1.7"/>
+<circle cx="153.0" cy="2.0" r="1.7"/>
+<circle cx="222.0" cy="29.0" r="1.7"/>
+<circle cx="63.0" cy="62.0" r="1.7"/>
+<circle cx="159.0" cy="20.0" r="1.7"/>
+<circle cx="210.0" cy="32.0" r="1.7"/>
+<circle cx="147.0" cy="8.0" r="1.7"/>
+<circle cx="177.0" cy="50.0" r="1.7"/>
+<circle cx="234.0" cy="41.0" r="1.7"/>
+<circle cx="42.0" cy="47.0" r="1.7"/>
+<circle cx="36.0" cy="56.0" r="1.7"/>
+<circle cx="177.0" cy="32.0" r="1.7"/>
+<circle cx="69.0" cy="32.0" r="1.7"/>
+<circle cx="6.0" cy="32.0" r="1.7"/>
+<circle cx="81.0" cy="32.0" r="1.7"/>
+<circle cx="63.0" cy="32.0" r="1.7"/>
+<circle cx="63.0" cy="41.0" r="1.7"/>
+<circle cx="0.0" cy="41.0" r="1.7"/>
+<circle cx="180.0" cy="26.0" r="1.7"/>
+<circle cx="12.0" cy="56.0" r="1.7"/>
+<circle cx="153.0" cy="35.0" r="1.7"/>
+<circle cx="75.0" cy="41.0" r="1.7"/>
+<circle cx="171.0" cy="35.0" r="1.7"/>
+<circle cx="81.0" cy="23.0" r="1.7"/>
+<circle cx="222.0" cy="68.0" r="1.7"/>
+<circle cx="147.0" cy="65.0" r="1.7"/>
+<circle cx="171.0" cy="53.0" r="1.7"/>
+<circle cx="171.0" cy="50.0" r="1.7"/>
+<circle cx="111.0" cy="65.0" r="1.7"/>
+<circle cx="99.0" cy="74.0" r="1.7"/>
+<circle cx="222.0" cy="62.0" r="1.7"/>
+<circle cx="234.0" cy="56.0" r="1.7"/>
+<circle cx="75.0" cy="74.0" r="1.7"/>
+<circle cx="60.0" cy="53.0" r="1.7"/>
+<circle cx="6.0" cy="17.0" r="1.7"/>
+<circle cx="171.0" cy="74.0" r="1.7"/>
+<circle cx="204.0" cy="74.0" r="1.7"/>
+<circle cx="141.0" cy="74.0" r="1.7"/>
+<circle cx="153.0" cy="65.0" r="1.7"/>
+<circle cx="123.0" cy="62.0" r="1.7"/>
+<circle cx="198.0" cy="56.0" r="1.7"/>
+<circle cx="177.0" cy="44.0" r="1.7"/>
+<circle cx="204.0" cy="29.0" r="1.7"/>
+<circle cx="75.0" cy="41.0" r="1.7"/>
+<circle cx="216.0" cy="71.0" r="1.7"/>
+<circle cx="177.0" cy="47.0" r="1.7"/>
+<circle cx="141.0" cy="65.0" r="1.7"/>
+<circle cx="159.0" cy="74.0" r="1.7"/>
+<circle cx="0.0" cy="11.0" r="1.7"/>
+<circle cx="153.0" cy="41.0" r="1.7"/>
+<circle cx="93.0" cy="11.0" r="1.7"/>
+<circle cx="198.0" cy="53.0" r="1.7"/>
+<circle cx="198.0" cy="26.0" r="1.7"/>
+<circle cx="210.0" cy="41.0" r="1.7"/>
+<circle cx="12.0" cy="41.0" r="1.7"/>
+<circle cx="135.0" cy="53.0" r="1.7"/>
+<circle cx="123.0" cy="14.0" r="1.7"/>
+<circle cx="0.0" cy="74.0" r="1.7"/>
+<circle cx="24.0" cy="62.0" r="1.7"/>
+<circle cx="159.0" cy="74.0" r="1.7"/>
+<circle cx="93.0" cy="8.0" r="1.7"/>
+<circle cx="135.0" cy="47.0" r="1.7"/>
+<circle cx="216.0" cy="32.0" r="1.7"/>
+<circle cx="0.0" cy="53.0" r="1.7"/>
+<circle cx="87.0" cy="68.0" r="1.7"/>
+<circle cx="222.0" cy="68.0" r="1.7"/>
+<circle cx="141.0" cy="53.0" r="1.7"/>
+<circle cx="192.0" cy="71.0" r="1.7"/>
+<circle cx="81.0" cy="44.0" r="1.7"/>
+<circle cx="42.0" cy="62.0" r="1.7"/>
+<circle cx="111.0" cy="56.0" r="1.7"/>
+<circle cx="93.0" cy="50.0" r="1.7"/>
+<circle cx="129.0" cy="50.0" r="1.7"/>
+<circle cx="6.0" cy="14.0" r="1.7"/>
+<circle cx="60.0" cy="23.0" r="1.7"/>
+<circle cx="222.0" cy="50.0" r="1.7"/>
+<circle cx="63.0" cy="8.0" r="1.7"/>
+<circle cx="192.0" cy="80.0" r="1.7"/>
+<circle cx="117.0" cy="65.0" r="1.7"/>
+<circle cx="177.0" cy="32.0" r="1.7"/>
+<circle cx="198.0" cy="74.0" r="1.7"/>
+<circle cx="204.0" cy="77.0" r="1.7"/>
+<circle cx="0.0" cy="74.0" r="1.7"/>
+<circle cx="87.0" cy="77.0" r="1.7"/>
+<circle cx="117.0" cy="23.0" r="1.7"/>
+<circle cx="117.0" cy="74.0" r="1.7"/>
+<circle cx="222.0" cy="74.0" r="1.7"/>
+<circle cx="204.0" cy="56.0" r="1.7"/>
+<circle cx="153.0" cy="56.0" r="1.7"/>
+<circle cx="117.0" cy="74.0" r="1.7"/>
+<circle cx="171.0" cy="65.0" r="1.7"/>
+<circle cx="75.0" cy="71.0" r="1.7"/>
+<circle cx="186.0" cy="17.0" r="1.7"/>
+<circle cx="210.0" cy="68.0" r="1.7"/>
+<circle cx="75.0" cy="65.0" r="1.7"/>
+<circle cx="30.0" cy="74.0" r="1.7"/>
+<circle cx="171.0" cy="71.0" r="1.7"/>
+<circle cx="159.0" cy="65.0" r="1.7"/>
+<circle cx="222.0" cy="68.0" r="1.7"/>
+<circle cx="192.0" cy="68.0" r="1.7"/>
+<circle cx="222.0" cy="59.0" r="1.7"/>
+<circle cx="204.0" cy="32.0" r="1.7"/>
+<circle cx="216.0" cy="20.0" r="1.7"/>
+<circle cx="198.0" cy="41.0" r="1.7"/>
+<circle cx="210.0" cy="53.0" r="1.7"/>
+<circle cx="99.0" cy="50.0" r="1.7"/>
+<circle cx="75.0" cy="53.0" r="1.7"/>
+<circle cx="12.0" cy="32.0" r="1.7"/>
+<circle cx="54.0" cy="62.0" r="1.7"/>
+<circle cx="234.0" cy="5.0" r="1.7"/>
+<circle cx="87.0" cy="32.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="210.0" cy="65.0" r="1.7"/>
+<circle cx="54.0" cy="20.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="210.0" cy="32.0" r="1.7"/>
+<circle cx="141.0" cy="8.0" r="1.7"/>
+<circle cx="105.0" cy="53.0" r="1.7"/>
+<circle cx="42.0" cy="74.0" r="1.7"/>
+<circle cx="36.0" cy="32.0" r="1.7"/>
+<circle cx="99.0" cy="77.0" r="1.7"/>
+<circle cx="216.0" cy="74.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="0.0" cy="74.0" r="1.7"/>
+<circle cx="93.0" cy="65.0" r="1.7"/>
+<circle cx="180.0" cy="11.0" r="1.7"/>
+<circle cx="69.0" cy="26.0" r="1.7"/>
+<circle cx="192.0" cy="35.0" r="1.7"/>
+<circle cx="0.0" cy="71.0" r="1.7"/>
+<circle cx="0.0" cy="74.0" r="1.7"/>
+<circle cx="42.0" cy="74.0" r="1.7"/>
+<circle cx="228.0" cy="77.0" r="1.7"/>
+<circle cx="204.0" cy="74.0" r="1.7"/>
+<circle cx="111.0" cy="74.0" r="1.7"/>
+<circle cx="24.0" cy="74.0" r="1.7"/>
+<circle cx="6.0" cy="74.0" r="1.7"/>
+<circle cx="180.0" cy="71.0" r="1.7"/>
+<circle cx="186.0" cy="62.0" r="1.7"/>
+<circle cx="147.0" cy="53.0" r="1.7"/>
+<circle cx="216.0" cy="65.0" r="1.7"/>
+<circle cx="210.0" cy="53.0" r="1.7"/>
+<circle cx="99.0" cy="29.0" r="1.7"/>
+<circle cx="6.0" cy="77.0" r="1.7"/>
+<circle cx="105.0" cy="11.0" r="1.7"/>
+<circle cx="99.0" cy="62.0" r="1.7"/>
+<circle cx="147.0" cy="44.0" r="1.7"/>
+<circle cx="222.0" cy="74.0" r="1.7"/>
+<circle cx="105.0" cy="71.0" r="1.7"/>
+<circle cx="69.0" cy="11.0" r="1.7"/>
+<circle cx="210.0" cy="53.0" r="1.7"/>
+<circle cx="36.0" cy="53.0" r="1.7"/>
+<circle cx="117.0" cy="53.0" r="1.7"/>
+<circle cx="36.0" cy="68.0" r="1.7"/>
+<circle cx="210.0" cy="68.0" r="1.7"/>
+<circle cx="159.0" cy="23.0" r="1.7"/>
+<circle cx="48.0" cy="53.0" r="1.7"/>
+<circle cx="48.0" cy="74.0" r="1.7"/>
+<circle cx="192.0" cy="56.0" r="1.7"/>
+<circle cx="198.0" cy="68.0" r="1.7"/>
+<circle cx="30.0" cy="71.0" r="1.7"/>
+<circle cx="24.0" cy="14.0" r="1.7"/>
+<circle cx="54.0" cy="26.0" r="1.7"/>
+<circle cx="6.0" cy="32.0" r="1.7"/>
+<circle cx="69.0" cy="65.0" r="1.7"/>
+<circle cx="30.0" cy="29.0" r="1.7"/>
+<circle cx="210.0" cy="65.0" r="1.7"/>
+<circle cx="36.0" cy="44.0" r="1.7"/>
+<circle cx="36.0" cy="35.0" r="1.7"/>
+<circle cx="99.0" cy="53.0" r="1.7"/>
+<circle cx="129.0" cy="32.0" r="1.7"/>
+<circle cx="6.0" cy="53.0" r="1.7"/>
+<circle cx="165.0" cy="65.0" r="1.7"/>
+<circle cx="87.0" cy="38.0" r="1.7"/>
+<circle cx="60.0" cy="11.0" r="1.7"/>
+<circle cx="18.0" cy="32.0" r="1.7"/>
+<circle cx="141.0" cy="53.0" r="1.7"/>
+<circle cx="186.0" cy="68.0" r="1.7"/>
+<circle cx="141.0" cy="50.0" r="1.7"/>
+<circle cx="12.0" cy="20.0" r="1.7"/>
+<circle cx="228.0" cy="8.0" r="1.7"/>
+<circle cx="36.0" cy="50.0" r="1.7"/>
+<circle cx="87.0" cy="74.0" r="1.7"/>
+<circle cx="171.0" cy="74.0" r="1.7"/>
+<circle cx="18.0" cy="74.0" r="1.7"/>
+<circle cx="198.0" cy="77.0" r="1.7"/>
+<circle cx="141.0" cy="11.0" r="1.7"/>
+<circle cx="198.0" cy="23.0" r="1.7"/>
+<circle cx="228.0" cy="38.0" r="1.7"/>
+<circle cx="165.0" cy="23.0" r="1.7"/>
+<circle cx="171.0" cy="41.0" r="1.7"/>
+<circle cx="111.0" cy="62.0" r="1.7"/>
+<circle cx="42.0" cy="53.0" r="1.7"/>
+<circle cx="69.0" cy="59.0" r="1.7"/>
+<circle cx="210.0" cy="23.0" r="1.7"/>
+<circle cx="87.0" cy="20.0" r="1.7"/>
+<circle cx="165.0" cy="65.0" r="1.7"/>
+<circle cx="60.0" cy="32.0" r="1.7"/>
+<circle cx="75.0" cy="38.0" r="1.7"/>
+<circle cx="42.0" cy="41.0" r="1.7"/>
+<circle cx="186.0" cy="74.0" r="1.7"/>
+<circle cx="186.0" cy="8.0" r="1.7"/>
+<circle cx="234.0" cy="35.0" r="1.7"/>
+<circle cx="87.0" cy="14.0" r="1.7"/>
+<circle cx="180.0" cy="74.0" r="1.7"/>
+<circle cx="198.0" cy="71.0" r="1.7"/>
+<circle cx="30.0" cy="29.0" r="1.7"/>
+<circle cx="54.0" cy="47.0" r="1.7"/>
+<circle cx="198.0" cy="17.0" r="1.7"/>
+<circle cx="228.0" cy="68.0" r="1.7"/>
+<circle cx="204.0" cy="68.0" r="1.7"/>
+<circle cx="6.0" cy="71.0" r="1.7"/>
+<circle cx="0.0" cy="65.0" r="1.7"/>
+<circle cx="153.0" cy="65.0" r="1.7"/>
+<circle cx="234.0" cy="65.0" r="1.7"/>
+<circle cx="135.0" cy="53.0" r="1.7"/>
+<circle cx="186.0" cy="62.0" r="1.7"/>
+<circle cx="153.0" cy="74.0" r="1.7"/>
+<circle cx="228.0" cy="68.0" r="1.7"/>
+<circle cx="210.0" cy="62.0" r="1.7"/>
+<circle cx="228.0" cy="50.0" r="1.7"/>
+<circle cx="18.0" cy="68.0" r="1.7"/>
+<circle cx="210.0" cy="53.0" r="1.7"/>
+<circle cx="192.0" cy="38.0" r="1.7"/>
+<circle cx="165.0" cy="65.0" r="1.7"/>
+<circle cx="165.0" cy="41.0" r="1.7"/>
+<circle cx="129.0" cy="47.0" r="1.7"/>
+<circle cx="18.0" cy="32.0" r="1.7"/>
+<circle cx="93.0" cy="8.0" r="1.7"/>
+<circle cx="222.0" cy="65.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="147.0" cy="38.0" r="1.7"/>
+<circle cx="192.0" cy="62.0" r="1.7"/>
+<circle cx="171.0" cy="62.0" r="1.7"/>
+<circle cx="36.0" cy="26.0" r="1.7"/>
+<circle cx="75.0" cy="65.0" r="1.7"/>
+<circle cx="141.0" cy="53.0" r="1.7"/>
+<circle cx="12.0" cy="8.0" r="1.7"/>
+<circle cx="210.0" cy="41.0" r="1.7"/>
+<circle cx="210.0" cy="56.0" r="1.7"/>
+<circle cx="198.0" cy="56.0" r="1.7"/>
+<circle cx="69.0" cy="74.0" r="1.7"/>
+<circle cx="105.0" cy="32.0" r="1.7"/>
+<circle cx="105.0" cy="65.0" r="1.7"/>
+<circle cx="216.0" cy="41.0" r="1.7"/>
+<circle cx="180.0" cy="41.0" r="1.7"/>
+<circle cx="12.0" cy="35.0" r="1.7"/>
+<circle cx="81.0" cy="11.0" r="1.7"/>
+<circle cx="36.0" cy="74.0" r="1.7"/>
+<circle cx="135.0" cy="74.0" r="1.7"/>
+<circle cx="123.0" cy="14.0" r="1.7"/>
+<circle cx="63.0" cy="11.0" r="1.7"/>
+<circle cx="222.0" cy="50.0" r="1.7"/>
+<circle cx="228.0" cy="65.0" r="1.7"/>
+<circle cx="87.0" cy="8.0" r="1.7"/>
+<circle cx="69.0" cy="71.0" r="1.7"/>
+<circle cx="204.0" cy="68.0" r="1.7"/>
+<circle cx="180.0" cy="41.0" r="1.7"/>
+<circle cx="198.0" cy="50.0" r="1.7"/>
+<circle cx="36.0" cy="68.0" r="1.7"/>
+<circle cx="228.0" cy="62.0" r="1.7"/>
+<circle cx="60.0" cy="71.0" r="1.7"/>
+<circle cx="165.0" cy="71.0" r="1.7"/>
+<circle cx="18.0" cy="71.0" r="1.7"/>
+<circle cx="36.0" cy="74.0" r="1.7"/>
+<circle cx="36.0" cy="62.0" r="1.7"/>
+<circle cx="99.0" cy="29.0" r="1.7"/>
+<circle cx="165.0" cy="71.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="129.0" cy="74.0" r="1.7"/>
+<circle cx="222.0" cy="74.0" r="1.7"/>
+<circle cx="93.0" cy="41.0" r="1.7"/>
+<circle cx="99.0" cy="65.0" r="1.7"/>
+<circle cx="0.0" cy="14.0" r="1.7"/>
+<circle cx="147.0" cy="8.0" r="1.7"/>
+<circle cx="204.0" cy="32.0" r="1.7"/>
+<circle cx="171.0" cy="53.0" r="1.7"/>
+<circle cx="222.0" cy="77.0" r="1.7"/>
+<circle cx="165.0" cy="68.0" r="1.7"/>
+<circle cx="0.0" cy="8.0" r="1.7"/>
+<circle cx="171.0" cy="53.0" r="1.7"/>
+<circle cx="141.0" cy="47.0" r="1.7"/>
+<circle cx="111.0" cy="11.0" r="1.7"/>
+<circle cx="198.0" cy="65.0" r="1.7"/>
+<circle cx="204.0" cy="29.0" r="1.7"/>
+<circle cx="129.0" cy="71.0" r="1.7"/>
+<circle cx="216.0" cy="71.0" r="1.7"/>
+<circle cx="222.0" cy="71.0" r="1.7"/>
+<circle cx="216.0" cy="53.0" r="1.7"/>
+<circle cx="81.0" cy="74.0" r="1.7"/>
+<circle cx="123.0" cy="11.0" r="1.7"/>
+<circle cx="123.0" cy="71.0" r="1.7"/>
+<circle cx="186.0" cy="32.0" r="1.7"/>
+<circle cx="63.0" cy="74.0" r="1.7"/>
+<circle cx="105.0" cy="68.0" r="1.7"/>
+<circle cx="216.0" cy="74.0" r="1.7"/>
+<circle cx="24.0" cy="65.0" r="1.7"/>
+<circle cx="12.0" cy="41.0" r="1.7"/>
+<circle cx="12.0" cy="68.0" r="1.7"/>
+<circle cx="63.0" cy="74.0" r="1.7"/>
+<circle cx="6.0" cy="68.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="159.0" cy="74.0" r="1.7"/>
+<circle cx="12.0" cy="74.0" r="1.7"/>
+<circle cx="12.0" cy="68.0" r="1.7"/>
+<circle cx="198.0" cy="53.0" r="1.7"/>
+<circle cx="24.0" cy="62.0" r="1.7"/>
+<circle cx="117.0" cy="68.0" r="1.7"/>
+<circle cx="123.0" cy="38.0" r="1.7"/>
+<circle cx="117.0" cy="77.0" r="1.7"/>
+<circle cx="36.0" cy="20.0" r="1.7"/>
+<circle cx="171.0" cy="68.0" r="1.7"/>
+<circle cx="6.0" cy="41.0" r="1.7"/>
+<circle cx="18.0" cy="65.0" r="1.7"/>
+<circle cx="0.0" cy="8.0" r="1.7"/>
+<circle cx="228.0" cy="71.0" r="1.7"/>
+<circle cx="222.0" cy="32.0" r="1.7"/>
+<circle cx="12.0" cy="50.0" r="1.7"/>
+<circle cx="63.0" cy="74.0" r="1.7"/>
+<circle cx="36.0" cy="65.0" r="1.7"/>
+<circle cx="192.0" cy="71.0" r="1.7"/>
+<circle cx="48.0" cy="74.0" r="1.7"/>
+<circle cx="18.0" cy="71.0" r="1.7"/>
+<circle cx="216.0" cy="56.0" r="1.7"/>
+<circle cx="222.0" cy="26.0" r="1.7"/>
+<circle cx="54.0" cy="74.0" r="1.7"/>
+<circle cx="165.0" cy="20.0" r="1.7"/>
+<circle cx="81.0" cy="8.0" r="1.7"/>
+<circle cx="177.0" cy="41.0" r="1.7"/>
+<circle cx="123.0" cy="65.0" r="1.7"/>
+<circle cx="228.0" cy="74.0" r="1.7"/>
+<circle cx="222.0" cy="74.0" r="1.7"/>
+<circle cx="105.0" cy="74.0" r="1.7"/>
+<circle cx="123.0" cy="71.0" r="1.7"/>
+<circle cx="24.0" cy="71.0" r="1.7"/>
+</g>
+<g fill="var(--goal)" fill-opacity="0.92" stroke="var(--paper)" stroke-width="0.5">
+<circle cx="0.0" cy="29.0" r="1.7"/>
+<circle cx="18.0" cy="68.0" r="1.7"/>
+<circle cx="228.0" cy="53.0" r="1.7"/>
+<circle cx="60.0" cy="74.0" r="1.7"/>
+<circle cx="12.0" cy="56.0" r="1.7"/>
+<circle cx="222.0" cy="68.0" r="1.7"/>
+<circle cx="6.0" cy="35.0" r="1.7"/>
+<circle cx="75.0" cy="62.0" r="1.7"/>
+<circle cx="198.0" cy="74.0" r="1.7"/>
+<circle cx="18.0" cy="41.0" r="1.7"/>
+<circle cx="0.0" cy="77.0" r="1.7"/>
+<circle cx="228.0" cy="32.0" r="1.7"/>
+<circle cx="111.0" cy="11.0" r="1.7"/>
+<circle cx="228.0" cy="65.0" r="1.7"/>
+<circle cx="12.0" cy="44.0" r="1.7"/>
+<circle cx="6.0" cy="38.0" r="1.7"/>
+<circle cx="186.0" cy="5.0" r="1.7"/>
+<circle cx="6.0" cy="41.0" r="1.7"/>
+<circle cx="147.0" cy="65.0" r="1.7"/>
+<circle cx="36.0" cy="23.0" r="1.7"/>
+<circle cx="30.0" cy="29.0" r="1.7"/>
+<circle cx="198.0" cy="44.0" r="1.7"/>
+<circle cx="18.0" cy="32.0" r="1.7"/>
+<circle cx="165.0" cy="74.0" r="1.7"/>
+<circle cx="105.0" cy="41.0" r="1.7"/>
+<circle cx="123.0" cy="68.0" r="1.7"/>
+<circle cx="18.0" cy="26.0" r="1.7"/>
+<circle cx="18.0" cy="11.0" r="1.7"/>
+<circle cx="129.0" cy="74.0" r="1.7"/>
+<circle cx="36.0" cy="5.0" r="1.7"/>
+<circle cx="210.0" cy="74.0" r="1.7"/>
+<circle cx="192.0" cy="77.0" r="1.7"/>
+<circle cx="192.0" cy="50.0" r="1.7"/>
+<circle cx="210.0" cy="71.0" r="1.7"/>
+<circle cx="228.0" cy="11.0" r="1.7"/>
+<circle cx="234.0" cy="59.0" r="1.7"/>
+<circle cx="24.0" cy="68.0" r="1.7"/>
+<circle cx="210.0" cy="59.0" r="1.7"/>
+<circle cx="234.0" cy="68.0" r="1.7"/>
+<circle cx="222.0" cy="23.0" r="1.7"/>
+<circle cx="129.0" cy="35.0" r="1.7"/>
+<circle cx="210.0" cy="20.0" r="1.7"/>
+<circle cx="60.0" cy="74.0" r="1.7"/>
+<circle cx="222.0" cy="14.0" r="1.7"/>
+<circle cx="228.0" cy="68.0" r="1.7"/>
+<circle cx="60.0" cy="65.0" r="1.7"/>
+<circle cx="12.0" cy="41.0" r="1.7"/>
+<circle cx="228.0" cy="65.0" r="1.7"/>
+<circle cx="63.0" cy="68.0" r="1.7"/>
+<circle cx="222.0" cy="56.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="228.0" cy="62.0" r="1.7"/>
+<circle cx="0.0" cy="56.0" r="1.7"/>
+<circle cx="18.0" cy="41.0" r="1.7"/>
+<circle cx="216.0" cy="65.0" r="1.7"/>
+<circle cx="12.0" cy="26.0" r="1.7"/>
+<circle cx="99.0" cy="23.0" r="1.7"/>
+<circle cx="0.0" cy="47.0" r="1.7"/>
+<circle cx="210.0" cy="68.0" r="1.7"/>
+<circle cx="111.0" cy="65.0" r="1.7"/>
+<circle cx="228.0" cy="47.0" r="1.7"/>
+<circle cx="210.0" cy="74.0" r="1.7"/>
+<circle cx="111.0" cy="74.0" r="1.7"/>
+<circle cx="204.0" cy="71.0" r="1.7"/>
+<circle cx="48.0" cy="74.0" r="1.7"/>
+<circle cx="111.0" cy="32.0" r="1.7"/>
+<circle cx="234.0" cy="65.0" r="1.7"/>
+<circle cx="234.0" cy="65.0" r="1.7"/>
+<circle cx="210.0" cy="23.0" r="1.7"/>
+<circle cx="228.0" cy="68.0" r="1.7"/>
+<circle cx="75.0" cy="71.0" r="1.7"/>
+<circle cx="0.0" cy="44.0" r="1.7"/>
+<circle cx="0.0" cy="59.0" r="1.7"/>
+<circle cx="204.0" cy="38.0" r="1.7"/>
+<circle cx="60.0" cy="32.0" r="1.7"/>
+<circle cx="234.0" cy="47.0" r="1.7"/>
+<circle cx="186.0" cy="32.0" r="1.7"/>
+<circle cx="18.0" cy="8.0" r="1.7"/>
+<circle cx="54.0" cy="62.0" r="1.7"/>
+<circle cx="0.0" cy="53.0" r="1.7"/>
+<circle cx="12.0" cy="29.0" r="1.7"/>
+<circle cx="192.0" cy="74.0" r="1.7"/>
+<circle cx="222.0" cy="32.0" r="1.7"/>
+<circle cx="222.0" cy="68.0" r="1.7"/>
+<circle cx="222.0" cy="29.0" r="1.7"/>
+<circle cx="222.0" cy="26.0" r="1.7"/>
+<circle cx="30.0" cy="62.0" r="1.7"/>
+<circle cx="0.0" cy="8.0" r="1.7"/>
+<circle cx="0.0" cy="53.0" r="1.7"/>
+<circle cx="42.0" cy="5.0" r="1.7"/>
+<circle cx="234.0" cy="68.0" r="1.7"/>
+<circle cx="81.0" cy="20.0" r="1.7"/>
+<circle cx="234.0" cy="56.0" r="1.7"/>
+<circle cx="0.0" cy="20.0" r="1.7"/>
+<circle cx="42.0" cy="50.0" r="1.7"/>
+<circle cx="234.0" cy="29.0" r="1.7"/>
+<circle cx="228.0" cy="59.0" r="1.7"/>
+<circle cx="69.0" cy="8.0" r="1.7"/>
+<circle cx="198.0" cy="20.0" r="1.7"/>
+<circle cx="210.0" cy="32.0" r="1.7"/>
+<circle cx="12.0" cy="20.0" r="1.7"/>
+<circle cx="48.0" cy="68.0" r="1.7"/>
+<circle cx="0.0" cy="65.0" r="1.7"/>
+<circle cx="222.0" cy="41.0" r="1.7"/>
+<circle cx="93.0" cy="32.0" r="1.7"/>
+<circle cx="171.0" cy="50.0" r="1.7"/>
+<circle cx="234.0" cy="71.0" r="1.7"/>
+<circle cx="198.0" cy="23.0" r="1.7"/>
+<circle cx="12.0" cy="44.0" r="1.7"/>
+<circle cx="75.0" cy="14.0" r="1.7"/>
+<circle cx="18.0" cy="26.0" r="1.7"/>
+<circle cx="222.0" cy="20.0" r="1.7"/>
+<circle cx="6.0" cy="20.0" r="1.7"/>
+<circle cx="228.0" cy="11.0" r="1.7"/>
+<circle cx="105.0" cy="53.0" r="1.7"/>
+<circle cx="210.0" cy="65.0" r="1.7"/>
+<circle cx="222.0" cy="62.0" r="1.7"/>
+<circle cx="63.0" cy="5.0" r="1.7"/>
+<circle cx="192.0" cy="14.0" r="1.7"/>
+<circle cx="204.0" cy="14.0" r="1.7"/>
+<circle cx="204.0" cy="35.0" r="1.7"/>
+<circle cx="0.0" cy="17.0" r="1.7"/>
+<circle cx="204.0" cy="32.0" r="1.7"/>
+<circle cx="210.0" cy="65.0" r="1.7"/>
+<circle cx="42.0" cy="53.0" r="1.7"/>
+<circle cx="0.0" cy="68.0" r="1.7"/>
+<circle cx="234.0" cy="38.0" r="1.7"/>
+<circle cx="117.0" cy="65.0" r="1.7"/>
+<circle cx="111.0" cy="53.0" r="1.7"/>
+<circle cx="159.0" cy="41.0" r="1.7"/>
+<circle cx="234.0" cy="8.0" r="1.7"/>
+<circle cx="153.0" cy="71.0" r="1.7"/>
+<circle cx="222.0" cy="32.0" r="1.7"/>
+<circle cx="105.0" cy="47.0" r="1.7"/>
+<circle cx="30.0" cy="74.0" r="1.7"/>
+<circle cx="0.0" cy="35.0" r="1.7"/>
+<circle cx="63.0" cy="35.0" r="1.7"/>
+<circle cx="6.0" cy="65.0" r="1.7"/>
+<circle cx="69.0" cy="53.0" r="1.7"/>
+<circle cx="228.0" cy="23.0" r="1.7"/>
+<circle cx="75.0" cy="26.0" r="1.7"/>
+<circle cx="171.0" cy="77.0" r="1.7"/>
+<circle cx="30.0" cy="68.0" r="1.7"/>
+<circle cx="228.0" cy="68.0" r="1.7"/>
+<circle cx="36.0" cy="20.0" r="1.7"/>
+<circle cx="192.0" cy="77.0" r="1.7"/>
+<circle cx="159.0" cy="23.0" r="1.7"/>
+<circle cx="204.0" cy="53.0" r="1.7"/>
+<circle cx="222.0" cy="20.0" r="1.7"/>
+<circle cx="6.0" cy="11.0" r="1.7"/>
+<circle cx="204.0" cy="29.0" r="1.7"/>
+<circle cx="186.0" cy="32.0" r="1.7"/>
+<circle cx="129.0" cy="44.0" r="1.7"/>
+<circle cx="234.0" cy="35.0" r="1.7"/>
+<circle cx="0.0" cy="29.0" r="1.7"/>
+<circle cx="123.0" cy="65.0" r="1.7"/>
+<circle cx="171.0" cy="32.0" r="1.7"/>
+<circle cx="111.0" cy="17.0" r="1.7"/>
+<circle cx="210.0" cy="32.0" r="1.7"/>
+<circle cx="210.0" cy="80.0" r="1.7"/>
+<circle cx="0.0" cy="80.0" r="1.7"/>
+<circle cx="111.0" cy="74.0" r="1.7"/>
+<circle cx="192.0" cy="41.0" r="1.7"/>
+<circle cx="12.0" cy="77.0" r="1.7"/>
+<circle cx="69.0" cy="65.0" r="1.7"/>
+<circle cx="6.0" cy="20.0" r="1.7"/>
+<circle cx="75.0" cy="23.0" r="1.7"/>
+<circle cx="0.0" cy="32.0" r="1.7"/>
+<circle cx="6.0" cy="32.0" r="1.7"/>
+<circle cx="210.0" cy="20.0" r="1.7"/>
+<circle cx="234.0" cy="32.0" r="1.7"/>
+<circle cx="0.0" cy="32.0" r="1.7"/>
+<circle cx="123.0" cy="50.0" r="1.7"/>
+<circle cx="12.0" cy="47.0" r="1.7"/>
+<circle cx="153.0" cy="29.0" r="1.7"/>
+<circle cx="198.0" cy="11.0" r="1.7"/>
+<circle cx="228.0" cy="68.0" r="1.7"/>
+<circle cx="99.0" cy="8.0" r="1.7"/>
+<circle cx="171.0" cy="74.0" r="1.7"/>
+<circle cx="234.0" cy="20.0" r="1.7"/>
+<circle cx="135.0" cy="53.0" r="1.7"/>
+<circle cx="234.0" cy="74.0" r="1.7"/>
+<circle cx="54.0" cy="68.0" r="1.7"/>
+</g>
+<path d="M0 80 V0 H240 V80" fill="none" stroke="var(--post)" stroke-width="3.2" stroke-linejoin="miter"/>
+<line x1="-14" y1="80.8" x2="254" y2="80.8" stroke="var(--post)" stroke-width="0.8"/>
+</svg><figcaption>Every on-target shot at the 2018 World Cup, plotted at the width and height where it was saved or went in: <span class="dot save"></span>341 saved, <span class="dot goal"></span>183 scored. The goal is to scale, 8 yards by 8 feet. Data from StatsBomb, processed by my goalkeeper dashboard.</figcaption></figure>
+</header>
 
-<div class="hero">
-    <h1 class="fade-in">Hagen Carriere<br><span class="accent">Software Engineer</span></h1>
-    <p class="subtitle fade-in delay-1">Game engines, real-time simulations, and automated test systems — built in C++, Python, and Lua.</p>
-    <p class="about-line fade-in delay-1">I like building systems from scratch — engines, simulations, and the test infrastructure to prove they work. Currently looking for my first full-time engineering role.</p>
-    <p class="subtitle fade-in delay-1" style="margin-bottom: 32px; font-size: 14px;">University of Michigan · CS Engineering · 2025</p>
-    <div class="hero-links fade-in delay-2">
-        <a href="https://github.com/Hagen-Carriere" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/hagen-carriere-74424226a/" target="_blank">
-            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-        </a>
-        <a href="mailto:Hagenc@umich.edu">
-            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email
-        </a>
-    </div>
+<main>
+<h2>Engines and tooling</h2><article class="project" id="proj-youmadeit-3d-engine" data-cred="proj-youmadeit-3d-engine"><div class="meta"><h3>youMadeIt Engine 3D</h3><span>C++, OpenGL 3.3</span><span>Jolt, Recast/Detour</span><span>Steam Audio, pybind11</span></div><div class="body"><p>The engine I&#x27;m building now, and the extraction-horror game running on it.</p><ul><li>Rebuilt a 2D C++/Lua capstone engine into a 3D engine (OpenGL 3.3, Jolt physics, Recast/Detour navmesh AI, Steam Audio positional sound) running a playable extraction-horror vertical slice, with gameplay scripted in Python via pybind11</li><li>Defined the engine/game boundary with explicit rules (reusability, hot path, iteration speed) and enforced Strategy, Facade, Adapter, Builder/Factory and Observer patterns, keeping Jolt and Recast types behind adapter wrappers</li><li>Built a pre-push quality gate that runs in a Docker container on every push: -Werror builds, 240+ unit, scenario and pixel-baseline frame tests, and ASan/UBSan runs, with ThreadSanitizer in the full run</li><li>Ported the Windows/MSVC engine to Linux with CMake presets and a headless mode, so the full test suite runs unattended on Linux and in containers</li></ul></div></article><article class="project" id="proj-ai-dev-pipeline" data-cred="proj-ai-dev-pipeline"><div class="meta"><h3>AI-assisted development pipeline</h3><span>Claude Code, Ollama</span><span>Docker, local LLMs</span></div><div class="body"><p>The loop I use to build the 3D engine, designed so that no AI-written change lands without a failing test first and a review after.</p><ul><li>Designed a regression-first AI development loop: an AI test author writes failing tests, I approve them, a model implements in a sealed, firewalled container, and a read-only AI reviewer plus the test gate judge the branch</li><li>Benchmarked three local LLMs against Claude Opus on eight planted engine regressions, with repeat runs, a sealed test gate and blind AI review, and chose the local coder (Qwen) from the results</li><li>Delivered 28 engine tasks through the loop in six weeks, each with tests approved before implementation, an independent AI review and a passing gate; two were implemented end to end by a local model</li></ul></div></article><article class="project" id="proj-custom-2d-game-engine" data-cred="proj-custom-2d-game-engine"><div class="meta"><h3>youMadeIt Engine 2D</h3><span>C++, Lua</span><span>SDL2, Box2D</span><span>LuaBridge</span></div><div class="body"><p>The component-based engine the 3D version grew from, with gameplay written in Lua.</p><ul><li>Built native C++ components (Rigidbody, ParticleSystem) with full Lua API bindings, implementing event-driven callbacks for physics collisions, input handling, and lifecycle management</li><li>Developed a JSON-based asset pipeline that parses, transforms, and loads structured data into optimized runtime scene graphs, handling edge cases in data ingestion</li><li>Built a pytest-based testing framework (150+ test cases) with CI/CD via GitHub Actions and Jenkins, running automated validation on every push</li></ul><p class="links"><a href="https://github.com/Hagen-Carriere/youMadeItEngine/tree/main">Source on GitHub</a></p></div></article>
+
+<h2>Games</h2><ul class="earlier"><li class="" data-cred="proj-card-king-unity-deck-building"><h3><a href="https://landens.itch.io/card-king">Card King</a></h3> <span class="tech">C#, Unity, team project</span><p>A top-down deckbuilding adventure with real-time battles and a recharging mana bar, plus a PvP mode. I brought the team together and coordinated the work, and built the cutscenes and the scripted fights, including the tutorial and the final boss.</p></li></ul>
+
+<h2>Experience and education</h2><article class="project" id="expe-university-of-michigan" data-cred="expe-university-of-michigan"><div class="meta"><h3>University of Michigan</h3></div><div class="body"><ul><li>Refactored a legacy Fortran-based physics simulation to Python, diagnosing and resolving numerical logic defects embedded for 20+ years through systematic tracing and verification testing</li><li>Partnered with cross-disciplinary researchers to define validation procedures, ensuring reliable and reproducible simulation outputs across computational environments</li></ul></div></article><article class="project" id="expe-oasis-advanced-engineering" data-cred="expe-oasis-advanced-engineering"><div class="meta"><h3>Oasis Advanced Engineering</h3></div><div class="body"><ul><li>Developed and tested C++ software modules for a large-scale real-time training simulation modeling real-world operational scenarios, owning features end-to-end from implementation through validation</li><li>Implemented C++ data logging and diagnostic systems for structured capture of inputs, outputs, and performance metrics used in debugging and root-cause analysis</li><li>Built Python automation tools to validate simulation outputs against expected behavior, identifying anomalies and verifying correctness across builds and configurations</li></ul></div></article>
+</main>
+
+<footer>University of Michigan, B.S.E. Computer Science, 2025. Based in Brighton, Michigan.</footer>
+
 </div>
-
-<section id="skills" class="skills-section fade-in delay-3">
-    <div class="section-label">Skills</div>
-    <div class="skill-group">
-        <div class="skill-group-label">Languages</div>
-        <div class="skill-tags">
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">C#</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Lua</span>
-            <span class="skill-tag">Fortran</span>
-        </div>
-    </div>
-    <div class="skill-group">
-        <div class="skill-group-label">Tools & Platforms</div>
-        <div class="skill-tags">
-            <span class="skill-tag">Unity</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Jira</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">Linux</span>
-            <span class="skill-tag">Pytest</span>
-            <span class="skill-tag">GitHub Actions</span>
-            <span class="skill-tag">Jenkins</span>
-        </div>
-    </div>
-</section>
-
-<section id="projects" class="projects-section">
-    <div class="section-label scroll-reveal">Projects</div>
-
-    <a href="https://github.com/Hagen-Carriere/youMadeItEngine" target="_blank" class="project-card scroll-reveal">
-        <div class="project-header">
-            <div class="project-title">youMadeIt Engine <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
-            <div class="project-type">Engine</div>
-        </div>
-        <div class="project-desc">Custom 2D game engine built from scratch with a component-based actor system, deterministic Box2D physics, Lua scripting via LuaBridge, and Tiled map editor integration.</div>
-        <div class="project-role">Sole developer — designed and built the full engine architecture, scripting layer, physics integration, and asset pipeline.</div>
-        <div class="project-tags">
-            <span>C++</span>
-            <span>Lua</span>
-            <span>Box2D</span>
-            <span>SDL2</span>
-            <span>JSON</span>
-        </div>
-    </a>
-
-    <a href="https://github.com/Hagen-Carriere/youMadeItEngine" target="_blank" class="companion-card scroll-reveal">
-        <div class="project-header">
-            <div class="project-title">Automated Test Framework <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
-            <div class="project-type">Testing</div>
-        </div>
-        <div class="project-desc">150+ test case pytest framework validating configuration integrity, physics determinism, component dependency wiring, and regression baselines. CI/CD via GitHub Actions and Jenkins with JUnit XML reporting on every push.</div>
-        <div class="project-tags">
-            <span>Python</span>
-            <span>Pytest</span>
-            <span>GitHub Actions</span>
-            <span>Jenkins</span>
-            <span>CI/CD</span>
-        </div>
-    </a>
-
-    <a href="https://landens.itch.io/card-king" target="_blank" class="project-card scroll-reveal">
-        <div class="project-header">
-            <div class="project-title">Card King <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
-            <div class="project-type">Team Game</div>
-        </div>
-        <div class="project-desc">Real-time deckbuilding adventure with strategic combat, PvE progression, and PvP mode. Top-down perspective with a recharging mana system.</div>
-        <div class="project-role">Led implementation of core combat systems, cutscene scripting, and boss fight encounters. Managed sprints and milestones in Jira.</div>
-        <div class="project-tags">
-            <span>C#</span>
-            <span>Unity</span>
-            <span>Jira</span>
-        </div>
-    </a>
-</section>
-
-<section id="experience" class="exp-section">
-    <div class="section-label scroll-reveal">Experience</div>
-
-    <div class="exp-item scroll-reveal">
-        <div class="exp-header">
-            <div class="exp-company">University of Michigan</div>
-            <div class="exp-dates">May 2024 — Aug 2024</div>
-        </div>
-        <div class="exp-role">Nuclear Engineering & Radiological Research Assistant</div>
-        <div class="exp-desc">Diagnosed and fixed 20+ year-old logic defects in a legacy Fortran codebase through systematic tracing and verification testing. Refactored the radiation pulse analysis system to Python with improved testability and automated data validation. Designed testing procedures with cross-functional researchers to ensure reproducible outputs.</div>
-    </div>
-
-    <div class="exp-item scroll-reveal">
-        <div class="exp-header">
-            <div class="exp-company">Oasis Advanced Engineering</div>
-            <div class="exp-dates">May 2022 — Aug 2022</div>
-        </div>
-        <div class="exp-role">Software Engineering Intern</div>
-        <div class="exp-desc">Built and executed test plans for a large-scale military training simulation. Developed Python tools to validate simulation outputs and identify anomalies. Implemented C++ data logging systems for structured capture of diagnostic information. Worked in Agile sprint cycles with daily standups.</div>
-    </div>
-</section>
-
-<section class="edu-section">
-    <div class="section-label scroll-reveal">Education</div>
-    <div class="edu-card scroll-reveal">
-        <div class="edu-header">
-            <div class="edu-school">University of Michigan</div>
-            <div class="edu-dates">2025</div>
-        </div>
-        <div class="edu-degree">Bachelor of Science in Engineering, Computer Science Engineering</div>
-        <div class="edu-detail">GPA 3.53 · Game Engine Dev, Cybersecurity, Data Structures, Algorithms</div>
-    </div>
-</section>
-
-<footer>
-    <div class="copy">Hagen Carriere · 2026</div>
-    <div class="footer-links">
-        <a href="https://github.com/Hagen-Carriere" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/hagen-carriere-74424226a/" target="_blank">LinkedIn</a>
-        <a href="mailto:Hagenc@umich.edu">Hagenc@umich.edu</a>
-    </div>
-</footer>
-
-<script>
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
-</script>
-
 </body>
 </html>
